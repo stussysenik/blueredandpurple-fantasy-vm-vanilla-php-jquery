@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy VM — Defold Lua Console</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="console">
+        <!-- Boot Screen -->
+        <div id="boot-screen" class="screen active">
+            <div class="boot-content">
+                <div class="boot-logo">◈ FANTASY VM ◈</div>
+                <div class="boot-subtitle">Powered by Defold Lua Engine</div>
+                <div class="boot-loader">
+                    <div class="loader-bar"></div>
+                </div>
+                <div class="boot-status">Initializing...</div>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <div class="menu-header">
+                <span class="menu-logo">◈ FANTASY VM</span>
+                <span class="menu-version">v0.1</span>
+            </div>
+            <nav class="menu-nav">
+                <button class="menu-item" data-action="play">
+                    <span class="menu-icon">▶</span>
+                    <span class="menu-label">Play</span>
+                    <span class="menu-desc">Browse & launch games</span>
+                </button>
+                <button class="menu-item" data-action="create">
+                    <span class="menu-icon">✎</span>
+                    <span class="menu-label">Create</span>
+                    <span class="menu-desc">Code, sprites, maps & sound</span>
+                </button>
+                <button class="menu-item" data-action="library">
+                    <span class="menu-icon">▤</span>
+                    <span class="menu-label">Library</span>
+                    <span class="menu-desc">Your saved cartridges</span>
+                </button>
+                <button class="menu-item" data-action="community">
+                    <span class="menu-icon">⌘</span>
+                    <span class="menu-label">Community</span>
+                    <span class="menu-desc">Discover & share</span>
+                </button>
+                <button class="menu-item" data-action="options">
+                    <span class="menu-icon">⚙</span>
+                    <span class="menu-label">Options</span>
+                    <span class="menu-desc">Display, audio, input</span>
+                </button>
+            </nav>
+            <div class="menu-footer">
+                <span id="user-status">Guest</span>
+                <span class="separator">·</span>
+                <span id="cart-count">0 cartridges</span>
+            </div>
+        </div>
+
+        <!-- Options Screen -->
+        <div id="options-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" data-target="main-menu">◂ Back</button>
+                <h2>Options</h2>
+            </div>
+            <div class="options-grid">
+                <div class="option-group">
+                    <h3>Display</h3>
+                    <div class="option-row">
+                        <label>Resolution</label>
+                        <select id="opt-resolution">
+                            <option value="1">256×240 (1×)</option>
+                            <option value="2" selected>512×480 (2×)</option>
+                            <option value="3">768×720 (3×)</option>
+                            <option value="4">1024×960 (4×)</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <label>Pixel Perfect</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="opt-pixel-perfect" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label>Scanlines</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="opt-scanlines">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label>Palette</label>
+                        <select id="opt-palette">
+                            <option value="pico8" selected>Pico-8</option>
+                            <option value="nes">NES</option>
+                            <option value="gameboy">Game Boy</option>
+                            <option value="grayscale">Grayscale</option>
+                            <option value="vibrant">Vibrant</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <h3>Audio</h3>
+                    <div class="option-row">
+                        <label>Master Volume</label>
+                        <input type="range" id="opt-master-vol" min="0" max="100" value="80">
+                        <span class="range-value">80%</span>
+                    </div>
+                    <div class="option-row">
+                        <label>SFX Volume</label>
+                        <input type="range" id="opt-sfx-vol" min="0" max="100" value="100">
+                        <span class="range-value">100%</span>
+                    </div>
+                    <div class="option-row">
+                        <label>Music Volume</label>
+                        <input type="range" id="opt-music-vol" min="0" max="100" value="70">
+                        <span class="range-value">70%</span>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <h3>Input</h3>
+                    <div class="option-row">
+                        <label>Up</label>
+                        <kbd class="keybind" data-key="up">W / ↑</kbd>
+                    </div>
+                    <div class="option-row">
+                        <label>Down</label>
+                        <kbd class="keybind" data-key="down">S / ↓</kbd>
+                    </div>
+                    <div class="option-row">
+                        <label>Left</label>
+                        <kbd class="keybind" data-key="left">A / ←</kbd>
+                    </div>
+                    <div class="option-row">
+                        <label>Right</label>
+                        <kbd class="keybind" data-key="right">D / →</kbd>
+                    </div>
+                    <div class="option-row">
+                        <label>Action A</label>
+                        <kbd class="keybind" data-key="a">Z / J</kbd>
+                    </div>
+                    <div class="option-row">
+                        <label>Action B</label>
+                        <kbd class="keybind" data-key="b">X / K</kbd>
+                    </div>
+                    <div class="option-row">
+                        <label>Start</label>
+                        <kbd class="keybind" data-key="start">Enter</kbd>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <h3>System</h3>
+                    <div class="option-row">
+                        <label>Autosave</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="opt-autosave" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label>Show FPS</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="opt-fps">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label>Debug Mode</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="opt-debug">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="options-actions">
+                <button class="btn-primary" id="btn-save-options">Save Settings</button>
+                <button class="btn-secondary" id="btn-reset-options">Reset to Defaults</button>
+            </div>
+        </div>
+
+        <!-- Play Screen (Game Library) -->
+        <div id="play-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" data-target="main-menu">◂ Back</button>
+                <h2>Play</h2>
+            </div>
+            <div class="play-filters">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="2d">2D</button>
+                <button class="filter-chip" data-filter="25d">2.5D</button>
+                <button class="filter-chip" data-filter="1d">1D</button>
+                <button class="filter-chip" data-filter="puzzle">Puzzle</button>
+                <button class="filter-chip" data-filter="action">Action</button>
+                <button class="filter-chip" data-filter="rpg">RPG</button>
+            </div>
+            <div id="game-grid" class="game-grid">
+                <!-- Games populated by JS -->
+            </div>
+        </div>
+
+        <!-- Community Screen -->
+        <div id="community-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" data-target="main-menu">◂ Back</button>
+                <h2>Community</h2>
+            </div>
+            <div class="play-filters">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="trending">Trending</button>
+                <button class="filter-chip" data-filter="new">New</button>
+            </div>
+            <div id="community-grid" class="game-grid">
+                <!-- Populated by JS from API -->
+            </div>
+        </div>
+
+        <!-- Create Screen -->
+        <div id="create-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" data-target="main-menu">◂ Back</button>
+                <h2>Create</h2>
+            </div>
+            <div id="create-cards" class="create-grid">
+                <div class="create-card" data-editor="code">
+                    <div class="create-icon">{ }</div>
+                    <h3>Code Editor</h3>
+                    <p>Write Lua scripts with Defold API</p>
+                </div>
+                <div class="create-card" data-editor="sprite">
+                    <div class="create-icon">▦</div>
+                    <h3>Sprite Editor</h3>
+                    <p>Pixel art & animations</p>
+                </div>
+                <div class="create-card" data-editor="tilemap">
+                    <div class="create-icon">▩</div>
+                    <h3>Tilemap Editor</h3>
+                    <p>Build 2D & 2.5D levels</p>
+                </div>
+                <div class="create-card" data-editor="sound">
+                    <div class="create-icon">♪</div>
+                    <h3>Sound Editor</h3>
+                    <p>Chiptune SFX & music</p>
+                </div>
+                <div class="create-card" data-editor="gui">
+                    <div class="create-icon">▢</div>
+                    <h3>GUI Editor</h3>
+                    <p>Menus, HUDs, dialogs</p>
+                </div>
+            </div>
+            <div id="editor-container" style="display:none">
+                <div class="screen-header">
+                    <button class="btn-back" id="btn-editor-back">◂ Back to Editors</button>
+                    <h2 id="editor-title">Editor</h2>
+                </div>
+                <div id="editor-content"></div>
+            </div>
+        </div>
+
+        <!-- Game Runner (VM Canvas) -->
+        <div id="game-runner" class="screen">
+            <div class="runner-toolbar">
+                <button class="btn-icon" id="btn-stop" title="Stop">■</button>
+                <button class="btn-icon" id="btn-restart" title="Restart">↺</button>
+                <button class="btn-icon" id="btn-fullscreen" title="Fullscreen">⛶</button>
+                <span class="runner-title" id="runner-title">Untitled</span>
+                <span class="runner-fps" id="runner-fps">60 FPS</span>
+            </div>
+            <div class="runner-canvas-wrap">
+                <canvas id="vm-canvas" width="512" height="480"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="lib/jquery-3.7.1.min.js"></script>
+    <script src="lib/fengari/fengari-web.js"></script>
+    <script src="js/shell/boot.js"></script>
+    <script src="js/shell/menu.js"></script>
+    <script src="js/shell/options.js"></script>
+    <script src="js/shell/library.js"></script>
+    <script src="js/shell/community.js"></script>
+    <script src="js/vm/engine.js"></script>
+    <script src="js/vm/graphics.js"></script>
+    <script src="js/vm/audio.js"></script>
+    <script src="js/vm/input.js"></script>
+    <script src="js/editors/sprite-editor.js"></script>
+    <script src="js/editors/code-editor.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
